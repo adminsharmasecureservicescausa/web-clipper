@@ -1,6 +1,7 @@
 import { Base64ImageToBlob } from '@/common/blob';
 import { Container } from 'typedi';
 import { IBasicRequestService } from './../../../../service/common/request';
+import { getSiyuanAccountId } from '../../clients/siyuan/utils';
 import { SiYuanClient } from './../../clients/siyuan/client';
 import { UploadImageRequest, ImageHostingService } from '../interface';
 import { Repository } from '../../services/interface';
@@ -11,20 +12,21 @@ export interface YuqueImageHostingOption {
 export default class SiYuanImageHostingService implements ImageHostingService {
   private context: { currentRepository: Repository } | null = null;
   private siyuan: SiYuanClient;
-  constructor(config: { accessToken?: string }) {
+  constructor(private config: { accessToken?: string; origin?: string } = {}) {
     this.siyuan = new SiYuanClient({
       request: Container.get(IBasicRequestService),
       accessToken: config.accessToken,
+      origin: config.origin,
     });
   }
 
   getId() {
-    return 'siyuan';
+    return getSiyuanAccountId(this.config.origin);
   }
 
   uploadImage = async ({ data }: UploadImageRequest) => {
     const blob = Base64ImageToBlob(data);
-    return this.siyuan.uploadImage(blob, this.context?.currentRepository.id!);
+    return this.siyuan.uploadImage(blob);
   };
 
   uploadImageUrl = async (url: string) => {
@@ -32,7 +34,7 @@ export default class SiYuanImageHostingService implements ImageHostingService {
     if (blob.type === 'image/webp') {
       blob = blob.slice(0, blob.size, 'image/jpeg');
     }
-    return this.siyuan.uploadImage(blob, this.context?.currentRepository.id!);
+    return this.siyuan.uploadImage(blob);
   };
 
   updateContext = (context: { currentRepository: Repository }) => {

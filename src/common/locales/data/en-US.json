@@ -1,4 +1,5 @@
 {
+  "backend.services.obsidian.clipboardFailed": "Could not copy the content to the clipboard. Please focus the Web Clipper window and try saving again.",
   "auth.modal.title": "Account Config",
   "backend.error.store": "The extensions gallery cannot be scripted.",
   "backend.imageHosting.baklib.builtInRemark": "Baklib built in image hosting service.",
@@ -73,6 +74,8 @@
   "backend.services.server_chan.accessToken.message": "",
   "backend.services.server_chan.name": "ServerChan",
   "backend.services.siyuan.form.accessToken": "Token",
+  "backend.services.siyuan.form.authentication": "Authorize",
+  "backend.services.siyuan.form.origin": "API address",
   "backend.services.siyuan.name": "SiYuan Note",
   "backend.services.siyuan.notes": "Notes",
   "backend.services.ticktick.headerForm.applyTags": "",
@@ -83,6 +86,7 @@
   "backend.services.wiznote.form.origin": "",
   "backend.services.wiznote.name": "WizNote",
   "backend.services.wolai.unauthorizedErrorMessage": "",
+  "backend.services.buildin.unauthorizedErrorMessage": "Auth failed, Please login build.ai first",
   "backend.services.youdao.name": "Youdao",
   "backend.services.youdao.unauthorizedErrorMessage": "",
   "backend.services.yuque_oauth.name": "Yuque Oauth",
