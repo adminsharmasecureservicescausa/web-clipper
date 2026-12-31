@@ -1,12 +1,13 @@
 {
   "name": "web-clipper",
-  "version": "1.43.1",
+  "version": "1.44.0",
   "description": "Universal open source web clipper.",
   "bin": {
     "web-clipper": "bin/index.js"
   },
   "scripts": {
     "test": "vitest",
+    "test:e2e": "node script/e2e-snapshot.mjs",
     "cov": "vitest --coverage",
     "dev": "webpack --config webpack/webpack.dev.js --watch",
     "release": "ts-node script/release.ts",
